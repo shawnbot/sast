@@ -42,6 +42,7 @@ const mods = {
   'color': prefix('#'),
   'class': prefix('.'),
   'id': prefix('#'),
+  'interpolation': wrap('#{', '}'),
   'list': parens,
   'map': parens,
   'multilineComment': wrap('/*', '*/'),

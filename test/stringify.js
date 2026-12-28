@@ -126,3 +126,13 @@ preserves('URLs', [
   'a { background-url: url("foo.png"); }',
   "a { background-url: url('foo.png'); }",
 ])
+
+preserves('SCSS interpolation', [
+  '.#{$class} { color: #{$fg}; }',
+  'a { width: calc(100% - #{2 * $spacer}); }',
+])
+
+test('it preserves Sass interpolation', t => {
+  const source = 'width: calc(100% - #{2 * $spacer})'
+  t.is(stringify(parse(source, {syntax: 'sass'})), source)
+})
